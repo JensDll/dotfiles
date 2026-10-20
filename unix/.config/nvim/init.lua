@@ -27,13 +27,11 @@ vim.o.timeoutlen = 800
 
 vim.o.modeline = false
 
+vim.o.foldlevel = vim.o.foldnestmax
+
 if common.is_windows() then
   vim.o.showcmd = false
 end
-
-vim.o.foldmethod = 'expr'
-vim.o.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
-vim.o.foldlevel = vim.o.foldnestmax
 
 vim.cmd([[
   aunmenu PopUp.How-to\ disable\ mouse
@@ -136,13 +134,21 @@ local parser_map = setmetatable({
 })
 
 vim.api.nvim_create_autocmd('FileType', {
-  desc = 'Enable treesitter highlighting when parser is available',
+  desc = 'Enable treesitter functionality when parser is available',
   group = common.augroup,
   callback = function(args)
     local name = parser_map[args.match]
-    if vim.treesitter.language.add(name) then
-      vim.treesitter.start(args.buf, name)
+
+    if not vim.treesitter.language.add(name) then
+      return
     end
+
+    vim.treesitter.start(args.buf, name)
+
+    vim.wo.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+    vim.wo.foldmethod = 'expr'
+
+    vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
   end,
 })
 

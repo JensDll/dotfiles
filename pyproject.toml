@@ -1,10 +1,10 @@
 [project]
 name = "dotfiles"
 version = "0.1.0"
-requires-python = "~=3.14.0"
+requires-python = "~=3.15.0"
 
 [dependency-groups]
-dev = ["ruff==0.16.1", "ty==0.0.66"]
+dev = ["ruff==0.17.1"]
 
 [tool.ruff]
 line-length = 120

@@ -62,7 +62,7 @@ local del_keymap = function(buf)
 end
 
 ---@param filetype string
-local valid_buffers = function(filetype)
+local valid_buffers_of = function(filetype)
   return vim
     .iter(ipairs(vim.fn.getbufinfo({ buflisted = 1 })))
     :map(function(_, buf)
@@ -84,7 +84,7 @@ dap.listeners.after['event_initialized']['dotfiles'] = function(session)
     end,
   })
 
-  valid_buffers(session.filetype):each(set_keymap)
+  valid_buffers_of(session.filetype):each(set_keymap)
 
   vim.api.nvim_create_user_command('DapSidebar', function()
     dap_widgets.sidebar(dap_widgets.scopes).open()
@@ -93,7 +93,7 @@ dap.listeners.after['event_initialized']['dotfiles'] = function(session)
   session.on_close['dotfiles'] = function()
     vim.api.nvim_del_user_command('DapSidebar')
     vim.api.nvim_del_autocmd(id)
-    valid_buffers(session.filetype):each(del_keymap)
+    valid_buffers_of(session.filetype):each(del_keymap)
   end
 end
 
@@ -105,8 +105,10 @@ dap.configurations.cmake = {
   },
 }
 
+local last_input = ''
+
 dap.adapters.cmake_preset = function(callback)
-  vim.ui.input({ prompt = 'preset [source] : ' }, function(input)
+  vim.ui.input({ prompt = 'preset [source]: ' }, function(input)
     local result = vim.split(input, '%s+')
 
     local preset = result[1]
@@ -135,8 +137,6 @@ dap.adapters.cmake_preset = function(callback)
   end)
 end
 
-local last_path = ''
-
 dap.configurations.cpp = {
   {
     type = 'lldb',
@@ -144,8 +144,8 @@ dap.configurations.cpp = {
     name = 'Launch executable',
     program = function()
       return coroutine.create(function(co)
-        vim.ui.input({ prompt = 'Path: ', completion = 'file', default = last_path }, function(path)
-          last_path = path
+        vim.ui.input({ prompt = 'Path: ', completion = 'file', default = last_input }, function(path)
+          last_input = path
           coroutine.resume(co, path)
         end)
       end)
@@ -157,8 +157,8 @@ dap.configurations.cpp = {
     name = 'Launch executable with args',
     program = function()
       return coroutine.create(function(co)
-        vim.ui.input({ prompt = 'Path: ', completion = 'file', default = last_path }, function(path)
-          last_path = path
+        vim.ui.input({ prompt = 'Path: ', completion = 'file', default = last_input }, function(path)
+          last_input = path
           coroutine.resume(co, path)
         end)
       end)

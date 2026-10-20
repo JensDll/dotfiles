@@ -8,7 +8,7 @@ import lldbdash.dashboard
 import lldbdash.modules
 
 
-def __lldb_init_module(debugger: lldb.SBDebugger, internal_dict: dict):
+def __lldb_init_module(debugger: lldb.SBDebugger, _: dict):
     register_dashboard(debugger)
     register_modules(debugger)
 
@@ -108,13 +108,14 @@ def register_settings(
     debugger.HandleCommand(f"command script add --class {list_command.handlers[0]} {settings_container} list")
 
 
+stop_hook_id_re = re.compile(r"#(\d)")
+
+
 def add_stop_hook(debugger: lldb.SBDebugger) -> int:
     ci: lldb.SBCommandInterpreter = debugger.GetCommandInterpreter()
     result = lldb.SBCommandReturnObject()
     ci.HandleCommand("target stop-hook add --script-class lldbdash.dashboard.Dashboard", result)
-    output: str = result.GetOutput()
-    pattern = re.compile(r"#(\d)")
-    if match := pattern.search(output):
+    if match := stop_hook_id_re.search(result.GetOutput()):
         return int(match.group(1))
     raise Exception(
         'Failed to determine stop hook id from "target stop-hook add" output. Dashboard failed to initialize.'

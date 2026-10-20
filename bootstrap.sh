@@ -102,6 +102,13 @@ r | ro | roo | root)
 
   sudo install -m 755 -t /usr/local/bin "${misc}"/arch-kernel-install
 
+  if [[ -f "${misc}"/wpa_supplicant.conf ]]; then
+    sudo install -m 644 -t /etc/wpa_supplicant "${misc}"/wpa_supplicant.conf
+    sudo ln -s -f /usr/share/dhcpcd/hooks/10-wpa_supplicant /usr/lib/dhcpcd/dhcpcd-hooks/
+  fi
+
+  sudo install -D -m 644 -t /etc/systemd/system/dhcpcd@.service.d "${misc}"/dhcpcd-no-wait.conf
+
   for hook in /usr/share/libalpm/hooks/*mkinitcpio*; do
     sudo ln -s -f /dev/null /etc/pacman.d/hooks/"${hook##*/}"
   done

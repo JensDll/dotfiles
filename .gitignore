@@ -7,3 +7,4 @@ __pycache__/
 # Files
 *.log
 *.active
+misc/wpa_supplicant.conf
