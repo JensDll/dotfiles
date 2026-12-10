@@ -2,6 +2,8 @@ local dap = require('dap')
 local dap_widgets = require('dap.ui.widgets')
 local common = require('common')
 
+local cwd = vim.fn.getcwd()
+
 vim.fn.sign_define('DapBreakpoint', { text = 'B', texthl = 'Character', linehl = '', numhl = '' })
 vim.fn.sign_define('DapBreakpointCondition', { text = 'C', texthl = 'Character', linehl = '', numhl = '' })
 vim.fn.sign_define('DapLogPoint', { text = 'L', texthl = 'Character', linehl = '', numhl = '' })
@@ -184,6 +186,7 @@ dap.configurations.python = {
     request = 'launch',
     name = 'Launch file',
     program = '${file}',
+    cwd = cwd,
   },
   {
     type = 'debugpy',
@@ -197,10 +200,15 @@ dap.configurations.python = {
         end)
       end)
     end,
+    cwd = cwd,
   },
 }
 
 dap.adapters.debugpy = {
   type = 'executable',
-  command = 'debugpy-adapter',
+  command = 'uv',
+  args = { 'run', '--with', 'debugpy', 'python', '-m', 'debugpy.adapter' },
+  options = {
+    source_filetype = 'python',
+  },
 }

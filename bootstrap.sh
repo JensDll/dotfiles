@@ -90,12 +90,11 @@ r | ro | roo | root)
 
   sudo install -m 644 -t /etc "${misc}"/pacman.conf
   sudo install -m 644 -t /etc "${misc}"/fstab
+  sudo install -m 644 -t /etc "${misc}"/locale.gen
 
   sudo install -m 644 -t /etc/mkinitcpio.conf.d "${misc}"/90-mkinitcpio.conf
 
   sudo install -m 644 -t /etc/modules-load.d "${misc}"/zram.conf
-
-  sudo install -D -m 644 -t /etc/systemd/user.conf.d "${misc}"/default-timeout.conf
 
   sudo install -D -m 644 -t /etc/pacman.d "${misc}"/mirrorlist
   sudo install -D -m 644 -t /etc/pacman.d/hooks "${misc}"/*.hook
@@ -107,6 +106,7 @@ r | ro | roo | root)
     sudo ln -s -f /usr/share/dhcpcd/hooks/10-wpa_supplicant /usr/lib/dhcpcd/dhcpcd-hooks/
   fi
 
+  sudo install -D -m 644 -t /etc/systemd/user.conf.d "${misc}"/user-default-timeout.conf
   sudo install -D -m 644 -t /etc/systemd/system/dhcpcd@.service.d "${misc}"/dhcpcd-no-wait.conf
 
   for hook in /usr/share/libalpm/hooks/*mkinitcpio*; do

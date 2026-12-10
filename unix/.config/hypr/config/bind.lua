@@ -12,7 +12,7 @@ end
 
 hl.bind(super('return'), hl.dsp.exec_cmd('ghostty'))
 hl.bind(super('f'), hl.dsp.exec_cmd('firefox'))
-hl.bind(super('d'), hl.dsp.exec_cmd('firefox --new-window ~/Documents'))
+hl.bind(super('d'), hl.dsp.exec_cmd('firefox ~/Documents'))
 hl.bind(super('c'), hl.dsp.exec_cmd('chromium'))
 hl.bind(super('q'), hl.dsp.window.close())
 hl.bind(super('p'), hl.dsp.exec_cmd('seahorse'))
@@ -25,8 +25,6 @@ for i = 1, 10 do
   hl.bind(super(key), hl.dsp.focus({ workspace = i }))
   hl.bind(super_shift(key), hl.dsp.window.move({ workspace = i }))
 end
-
-hl.bind(super('s'), hl.dsp.exec_cmd('~/src/vin/out/build/debug/src/vin/vin --toggle'))
 
 hl.bind(super('left'), hl.dsp.focus({ workspace = 'e-1' }))
 hl.bind(super('right'), hl.dsp.focus({ workspace = 'e+1' }))

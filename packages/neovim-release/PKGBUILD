@@ -1,5 +1,5 @@
 pkgname=neovim
-pkgver=0.12.6
+pkgver=0.13.0
 pkgrel=1
 pkgdesc='Fork of Vim aiming to improve user experience, plugins, and GUIs'
 arch=(x86_64)
@@ -31,7 +31,7 @@ source=(
   https://github.com/neovim/neovim/archive/refs/tags/v"${pkgver}".tar.gz
 )
 sha512sums=(
-  7baf1a6c5e46845b415f522ad17129a3af33c698356f1f7f276481a7f55e3fc994ba1399aac85e1cd1b8436cc59f733ff1fddc12cdb027c295be1abd2dd20448
+  a940ddd2ea3fe10904464351b9aea935488094a046dc9f434eb97d711443803571ddbaa46274ab2e4a84b6bc3d83bf49e4c92add5d1807d2ed7af9cc77f6ffe3
 )
 
 prepare() {
@@ -40,11 +40,10 @@ prepare() {
     -B build \
     -S "neovim-${pkgver}" \
     -G Ninja \
-    -D CMAKE_BUILD_TYPE:STRING=Release \
-    -D CMAKE_C_COMPILER:STRING=clang \
-    -D CMAKE_LINKER_TYPE:STRING=LLD \
-    -D CMAKE_INTERPROCEDURAL_OPTIMIZATION:BOOL=ON \
-    -D ENABLE_UNIBILIUM:BOOL=OFF
+    -D CMAKE_BUILD_TYPE=Release \
+    -D CMAKE_C_COMPILER=gcc \
+    -D ENABLE_LTO=ON \
+    -D ENABLE_UNIBILIUM=OFF
 }
 
 build() {
