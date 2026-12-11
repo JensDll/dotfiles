@@ -119,10 +119,8 @@ if [[ -d ${HOME}/.deno ]]; then
 fi
 
 if [[ ${OSTYPE} = darwin* ]]; then
-  eval "$(locale)"
   if [[ -d /opt/homebrew ]]; then
-    PATH=/opt/homebrew/bin:"${PATH}"
-    source <(brew shellenv bash)
+    source <(brew shellenv)
     if [[ -r /opt/homebrew/etc/profile.d/bash_completion.sh ]]; then
       source /opt/homebrew/etc/profile.d/bash_completion.sh
     fi
